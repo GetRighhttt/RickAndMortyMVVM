@@ -7,8 +7,13 @@ struct ContentView: View {
     @StateObject private var viewModel: CharacterViewModel
     @State private var query = ""
 
-    init(vm: CharacterViewModel) {
+    let profileName: String
+    let signOut: () -> Void
+
+    init(vm: CharacterViewModel, profileName: String, signOut: @escaping () -> Void) {
         _viewModel = StateObject(wrappedValue: vm)
+        self.profileName = profileName
+        self.signOut = signOut
     }
 
     var body: some View {
@@ -45,9 +50,13 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Text("Rick & Morty")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    Menu {
+                        Section(profileName) {
+                            Button("Sign out", systemImage: "rectangle.portrait.and.arrow.right", action: signOut)
+                        }
+                    } label: {
+                        Label("Profile", systemImage: "person.crop.circle")
+                    }
                 }
             }
         }
@@ -250,7 +259,7 @@ private struct StatusBadge: View {
     }
 }
 
-private enum DirectoryColors {
+enum DirectoryColors {
     static let background = adaptive(light: 0xF6F6F2, dark: 0x181A26)
     static let accent = adaptive(light: 0x314E98, dark: 0xB9CAFF)
     static let softBlue = adaptive(light: 0xE1E8FF, dark: 0x303D64)
