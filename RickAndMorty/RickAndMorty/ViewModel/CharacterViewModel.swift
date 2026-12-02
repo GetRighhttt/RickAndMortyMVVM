@@ -1,65 +1,68 @@
-//
-//  CharacterViewModel.swift
-//  RickAndMorty
-//
-//  Created by Stefan Bayne on 11/28/22.
-//
-
+import Combine
 import Foundation
 
-/**
- We created our class for our viewmodel because we need to observe data from our api and bind the data to our views.
- 
- This is where if there is an update to our views, this class will observe that and make the necessary changes.
- 
- We annotate the class with Main Actor so we publish any UI changes to the main thread.
- */
 @MainActor
-class CharacterViewModel: ObservableObject {
-    
-    /**
-     We create an enum class here to tell us the current state of our view model.
-     If the state is successful, we pass in our data and our list of characters. if not, we throw
-     an error.
-     */
+final class CharacterViewModel: ObservableObject {
     enum State {
-        case na
+        case idle
         case loading
-        case success(data: [Character])
-        case failed(error: Error)
+        case loaded([Character])
+        case failed
     }
-    
-    /**
-     we set the initial state to not applicable or not here essentially, and we use @Published property and makr it as private set
-     and we want the view to be able to access the view model but not be able to change it.
-     */
-    @Published private(set) var state: State = .na
-    
-    @Published var hasError: Bool = false
-    
-    /**
-     We are going to use dependency injection to inject our service into our ViewModel
-     */
+
+    @Published private(set) var state: State = .idle
+    @Published private var nextPage: URL?
+    @Published private(set) var isLoadingMore = false
+    @Published private(set) var appendFailed = false
+
+    var hasNextPage: Bool { nextPage != nil }
+
+    private var searchID = UUID()
     private let service: CharacterService
-    
+
     init(service: CharacterService) {
         self.service = service
     }
-    
-    /**
-     Now we create our method to get the list of characters from our results. We set the initial state to loading.
-     */
-    func getCharacters() async {
-        
-        self.state = .loading
-        self.hasError = false
-        
+
+    func loadCharacters(named query: String) async {
+        let id = UUID()
+        searchID = id
+        nextPage = nil
+        isLoadingMore = false
+        appendFailed = false
+        state = .loading
         do {
-            let characters = try await service.fetchCharacters()
-            self.state = .success(data: characters)
+            let name = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !name.isEmpty {
+                try await Task.sleep(for: .milliseconds(300))
+            }
+            let page = try await service.firstPage(named: name)
+            guard searchID == id, !Task.isCancelled else { return }
+            nextPage = page.info.next
+            state = .loaded(page.results)
         } catch {
-            self.state = .failed(error: error)
-            self.hasError = true
+            guard searchID == id, !Task.isCancelled else { return }
+            state = .failed
+        }
+    }
+
+    func loadMore() async {
+        guard let url = nextPage, !isLoadingMore, case .loaded(let characters) = state else { return }
+        let id = searchID
+        isLoadingMore = true
+        appendFailed = false
+        defer {
+            if searchID == id { isLoadingMore = false }
+        }
+        do {
+            let page = try await service.fetchPage(at: url)
+            guard searchID == id else { return }
+            var seen = Set(characters.map(\.id))
+            let additions = page.results.filter { seen.insert($0.id).inserted }
+            nextPage = page.info.next == url ? nil : page.info.next
+            state = .loaded(characters + additions)
+        } catch {
+            if searchID == id { appendFailed = true }
         }
     }
 }

@@ -8,10 +8,15 @@
 import Foundation
 
 struct CharacterResult: Codable {
+    struct PageInfo: Codable {
+        let next: URL?
+    }
+
+    let info: PageInfo
     let results: [Character]
 }
 
-struct Character: Codable {
+struct Character: Codable, Identifiable {
     let id: Int
     let name: String
     let status: String
