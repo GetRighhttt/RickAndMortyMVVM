@@ -14,8 +14,14 @@ final class CharacterViewModel: ObservableObject {
     @Published private var nextPage: URL?
     @Published private(set) var isLoadingMore = false
     @Published private(set) var appendFailed = false
+    @Published private(set) var refreshFailed = false
+    @Published private(set) var isRefreshing = false
 
     var hasNextPage: Bool { nextPage != nil }
+    var canRefresh: Bool {
+        if case .loaded = state { return !isRefreshing }
+        return false
+    }
 
     private var searchID = UUID()
     private let service: CharacterService
@@ -29,7 +35,9 @@ final class CharacterViewModel: ObservableObject {
         searchID = id
         nextPage = nil
         isLoadingMore = false
+        isRefreshing = false
         appendFailed = false
+        refreshFailed = false
         state = .loading
         do {
             var filters = selection
@@ -47,8 +55,33 @@ final class CharacterViewModel: ObservableObject {
         }
     }
 
+    func refresh(matching selection: CharacterFilters) async {
+        guard canRefresh else { return }
+        let id = UUID()
+        searchID = id
+        isRefreshing = true
+        isLoadingMore = false
+        refreshFailed = false
+        defer {
+            if searchID == id { isRefreshing = false }
+        }
+        do {
+            var filters = selection
+            filters.name = filters.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            let page = try await service.firstPage(matching: filters)
+            guard searchID == id, !Task.isCancelled else { return }
+            nextPage = page.info.next
+            appendFailed = false
+            state = .loaded(page.results)
+        } catch {
+            guard searchID == id, !Task.isCancelled else { return }
+            refreshFailed = true
+        }
+    }
+
     func loadMore() async {
-        guard let url = nextPage, !isLoadingMore, case .loaded(let characters) = state else { return }
+        guard let url = nextPage, !isRefreshing, !isLoadingMore,
+              case .loaded(let characters) = state else { return }
         let id = searchID
         isLoadingMore = true
         appendFailed = false
