@@ -40,6 +40,7 @@ struct Character: Codable, Identifiable {
     let image: String
     let url: String
     let created: String
+    var episode: [URL]? = nil
 }
 
 struct Origin: Codable {

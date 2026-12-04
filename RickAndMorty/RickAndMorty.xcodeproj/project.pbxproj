@@ -19,6 +19,10 @@
 		DA54BE3892074BBD8685C277 /* SavedCharactersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D38530AFA9CE4715A25DE2AD /* SavedCharactersView.swift */; };
 		5777FDC185B249D99F027788 /* SavedCharacterStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA9369B38424D509DE46CE0 /* SavedCharacterStore.swift */; };
 		5C97B0E274EC4CCF9E708C57 /* SavedCharactersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A083C2376244464EBEBCFCD8 /* SavedCharactersViewModel.swift */; };
+		33984696814448FEB35B2440 /* ShowCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F84CD027711D46EBB687C9B4 /* ShowCatalog.swift */; };
+		9287B3A880FC4753ABF6E6AF /* ShowCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC6C8B5833C4748B2CFC740 /* ShowCatalogService.swift */; };
+		A24056E4F16D4B8FAE11495D /* CatalogViewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 370366CDBA304AD493784147 /* CatalogViewModels.swift */; };
+		B947118B0F764702B93A151E /* CatalogViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A680516C50472B8337C464 /* CatalogViews.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +39,10 @@
 		D38530AFA9CE4715A25DE2AD /* SavedCharactersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCharactersView.swift; sourceTree = "<group>"; };
 		AFA9369B38424D509DE46CE0 /* SavedCharacterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCharacterStore.swift; sourceTree = "<group>"; };
 		A083C2376244464EBEBCFCD8 /* SavedCharactersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedCharactersViewModel.swift; sourceTree = "<group>"; };
+		F84CD027711D46EBB687C9B4 /* ShowCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowCatalog.swift; sourceTree = "<group>"; };
+		1AC6C8B5833C4748B2CFC740 /* ShowCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowCatalogService.swift; sourceTree = "<group>"; };
+		370366CDBA304AD493784147 /* CatalogViewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewModels.swift; sourceTree = "<group>"; };
+		60A680516C50472B8337C464 /* CatalogViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				11D9ABF0293584CC007ACA86 /* CharacterModel.swift */,
+				F84CD027711D46EBB687C9B4 /* ShowCatalog.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -100,6 +109,7 @@
 				11D9ABE1293583C5007ACA86 /* ContentView.swift */,
 				D38530AFA9CE4715A25DE2AD /* SavedCharactersView.swift */,
 				4C9F70B7C9C4449486B797E1 /* CharacterProfile.swift */,
+				60A680516C50472B8337C464 /* CatalogViews.swift */,
 				55D332BE256D44CB9C8BDD37 /* CharacterRow.swift */,
 			);
 			path = View;
@@ -109,6 +119,7 @@
 			isa = PBXGroup;
 			children = (
 				11D9ABF729358C4B007ACA86 /* CharacterViewModel.swift */,
+				370366CDBA304AD493784147 /* CatalogViewModels.swift */,
 				A083C2376244464EBEBCFCD8 /* SavedCharactersViewModel.swift */,
 			);
 			path = ViewModel;
@@ -118,6 +129,7 @@
 			isa = PBXGroup;
 			children = (
 				11D9ABF5293586EB007ACA86 /* CharacterService.swift */,
+				1AC6C8B5833C4748B2CFC740 /* ShowCatalogService.swift */,
 				AFA9369B38424D509DE46CE0 /* SavedCharacterStore.swift */,
 			);
 			path = Service;
@@ -194,14 +206,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				11D9ABF1293584CC007ACA86 /* CharacterModel.swift in Sources */,
+				33984696814448FEB35B2440 /* ShowCatalog.swift in Sources */,
 				11D9ABF829358C4B007ACA86 /* CharacterViewModel.swift in Sources */,
+				A24056E4F16D4B8FAE11495D /* CatalogViewModels.swift in Sources */,
 				5C97B0E274EC4CCF9E708C57 /* SavedCharactersViewModel.swift in Sources */,
 				11D9ABE2293583C5007ACA86 /* ContentView.swift in Sources */,
 				DA54BE3892074BBD8685C277 /* SavedCharactersView.swift in Sources */,
 				A66BB25C4C104B01B49DFD52 /* CharacterProfile.swift in Sources */,
+				B947118B0F764702B93A151E /* CatalogViews.swift in Sources */,
 				C83D7E1DC3ED494E9A08D8CB /* CharacterRow.swift in Sources */,
 				11D9ABE0293583C5007ACA86 /* RickAndMortyApp.swift in Sources */,
 				11D9ABF6293586EB007ACA86 /* CharacterService.swift in Sources */,
+				9287B3A880FC4753ABF6E6AF /* ShowCatalogService.swift in Sources */,
 				5777FDC185B249D99F027788 /* SavedCharacterStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

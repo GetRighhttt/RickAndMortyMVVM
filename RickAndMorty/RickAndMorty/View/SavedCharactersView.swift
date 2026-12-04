@@ -7,18 +7,11 @@ struct SavedCharactersView: View {
     var body: some View {
         Group {
             if viewModel.characters.isEmpty {
-                VStack(spacing: 8) {
-                    Image(systemName: "bookmark")
-                        .font(.title2)
-                        .foregroundStyle(DirectoryColors.accent)
-                        .accessibilityHidden(true)
-                    Text("No saved characters").font(.headline)
-                    Text("Use the bookmark on a character’s profile to save it.")
-                        .foregroundStyle(.secondary)
-                }
-                .multilineTextAlignment(.center)
-                .padding(24)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                DirectoryMessage(
+                    title: "No saved characters",
+                    detail: "Use the bookmark on a character’s profile to save it.",
+                    symbol: "bookmark"
+                )
             } else {
                 List(viewModel.characters) { character in
                     NavigationLink {

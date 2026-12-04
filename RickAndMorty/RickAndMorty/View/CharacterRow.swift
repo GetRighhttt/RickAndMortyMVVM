@@ -10,19 +10,11 @@ struct CharacterRow<Portrait: View>: View {
         HStack(spacing: 13) {
             portrait
 
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    identity
-                        .fixedSize(horizontal: true, vertical: false)
-                    Spacer(minLength: 4)
-                    StatusBadge(status: character.status)
-                }
-                VStack(alignment: .leading, spacing: 5) {
-                    identity
-                    StatusBadge(status: character.status)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 5) {
+                identity
+                StatusBadge(status: character.status)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             if showsChevron {
                 Image(systemName: "chevron.right")
@@ -66,7 +58,7 @@ struct CharacterPortrait: View {
                 }
             }
             .frame(width: bounds.size.width, height: bounds.size.height)
-            .background(DirectoryColors.softBlue)
+            .background(DirectoryColors.softAccent)
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
         }
         .accessibilityHidden(true)
@@ -77,20 +69,51 @@ struct StatusBadge: View {
     let status: String
 
     var body: some View {
-        Text(status.capitalized)
-            .font(.caption.weight(.semibold))
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .foregroundStyle(DirectoryColors.accent)
-            .background(DirectoryColors.softBlue, in: Capsule())
-            .fixedSize(horizontal: true, vertical: false)
+        HStack(spacing: 5) {
+            Circle()
+                .fill(indicator)
+                .frame(width: 7, height: 7)
+            Text(status.capitalized)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var indicator: Color {
+        switch status.lowercased() {
+        case "alive": DirectoryColors.accent
+        case "dead": .red
+        default: .gray
+        }
+    }
+}
+
+struct DirectoryMessage: View {
+    let title: String
+    let detail: String
+    let symbol: String
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: symbol)
+                .font(.title2)
+                .foregroundStyle(DirectoryColors.accent)
+                .accessibilityHidden(true)
+            Text(title).font(.headline)
+            Text(detail).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 enum DirectoryColors {
-    static let background = adaptive(light: 0xF6F6F2, dark: 0x181A26)
-    static let accent = adaptive(light: 0x314E98, dark: 0xB9CAFF)
-    static let softBlue = adaptive(light: 0xE1E8FF, dark: 0x303D64)
+    static let surface = adaptive(light: 0xFFFFFF, dark: 0x1B262B)
+    static let background = adaptive(light: 0xF1F4F4, dark: 0x0D1417)
+    static let accent = adaptive(light: 0x006B5D, dark: 0x68E5C2)
+    static let onAccent = adaptive(light: 0xFFFFFF, dark: 0x072B24)
+    static let softAccent = adaptive(light: 0xD5EFE9, dark: 0x203D39)
 
     private static func adaptive(light: UInt32, dark: UInt32) -> Color {
         Color(uiColor: UIColor { traits in

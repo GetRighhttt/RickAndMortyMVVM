@@ -13,30 +13,23 @@ private struct AppEntryView: View {
     @AppStorage("profileName") private var profileName = ""
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsSplash = true
+    @State private var artworkEntered = false
 
     var body: some View {
         Group {
             if showsSplash {
-                VStack(spacing: 16) {
-                    PortalArtwork()
+                VStack(spacing: 20) {
+                    AlienMortyPortrait()
+                        .frame(maxWidth: 192)
                     Text("Rick & Morty")
-                        .font(.largeTitle.bold())
+                        .font(.largeTitle.weight(.bold))
+                        .multilineTextAlignment(.center)
+                        .accessibilityAddTraits(.isHeader)
                 }
+                .scaleEffect(reduceMotion || artworkEntered ? 1 : 0.94)
+                .opacity(reduceMotion || artworkEntered ? 1 : 0.6)
                 .padding(24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityElement(children: .combine)
-                .task {
-                    do {
-                        try await Task.sleep(for: .milliseconds(700))
-                        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.22)) {
-                            showsSplash = false
-                        }
-                    } catch is CancellationError {
-                        return
-                    } catch {
-                        showsSplash = false
-                    }
-                }
             } else if profileName.isEmpty {
                 WelcomeView { profileName = $0 }
             } else {
@@ -49,6 +42,20 @@ private struct AppEntryView: View {
         }
         .background(DirectoryColors.background.ignoresSafeArea())
         .tint(DirectoryColors.accent)
+        .task {
+            guard showsSplash else { return }
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.32)) {
+                artworkEntered = true
+            }
+            do {
+                try await Task.sleep(for: .milliseconds(560))
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                    showsSplash = false
+                }
+            } catch {
+                return
+            }
+        }
     }
 }
 
@@ -64,7 +71,9 @@ private struct WelcomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                PortalArtwork()
+                AlienMortyPortrait()
+                    .frame(maxWidth: 132)
+                    .frame(maxWidth: .infinity)
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Rick & Morty")
@@ -84,19 +93,20 @@ private struct WelcomeView: View {
                         .textInputAutocapitalization(.words)
                         .submitLabel(.go)
                         .padding(14)
-                        .background(DirectoryColors.softBlue, in: RoundedRectangle(cornerRadius: 14))
+                        .background(DirectoryColors.softAccent, in: RoundedRectangle(cornerRadius: 14))
                         .onSubmit(enter)
                 }
 
                 Button(action: enter) {
                     Label("Enter the portal", systemImage: "arrow.right")
                         .frame(maxWidth: .infinity, minHeight: 36)
+                        .foregroundStyle(trimmedName.isEmpty ? Color.secondary : DirectoryColors.onAccent)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(trimmedName.isEmpty)
             }
             .padding(24)
-            .padding(.top, 32)
+            .padding(.top, 22)
             .frame(maxWidth: 460)
             .frame(maxWidth: .infinity)
         }
@@ -109,13 +119,12 @@ private struct WelcomeView: View {
     }
 }
 
-private struct PortalArtwork: View {
+private struct AlienMortyPortrait: View {
     var body: some View {
-        Image("PortalArtwork")
+        Image("AlienMortyPortrait")
             .resizable()
             .scaledToFit()
-            .frame(maxWidth: 360)
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .clipShape(RoundedRectangle(cornerRadius: 24))
             .accessibilityHidden(true)
     }
 }
