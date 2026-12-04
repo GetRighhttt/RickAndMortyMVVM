@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Shows bookmarked characters with swipe removal, undo, and a confirmed clear action.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 struct SavedCharactersView: View {
     @ObservedObject var viewModel: SavedCharactersViewModel
     @State private var confirmsRemoveAll = false

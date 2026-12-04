@@ -1,6 +1,9 @@
 import Foundation
 
 /// Decodes an episode and derives its season from its episode code.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 struct ShowEpisode: Decodable, Identifiable {
     let id: Int
     let name: String

@@ -2,6 +2,9 @@ import Combine
 import Foundation
 
 /// Owns character search, refresh, and pagination for the directory.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-28
 @MainActor
 final class CharacterViewModel: ObservableObject {
     enum State {

@@ -1,6 +1,9 @@
 import Foundation
 
 /// Loads episodes, locations, and related characters. Older bookmarks can recover missing episode references from the API.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 struct ShowCatalogService {
     func episodeIDs(for character: Character) async throws -> [Int] {
         let references: [URL]

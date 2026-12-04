@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Shows loading and retry states around a catalog request.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 struct CatalogContent<Value, Content: View>: View {
     let description: String
     let load: () async throws -> Value

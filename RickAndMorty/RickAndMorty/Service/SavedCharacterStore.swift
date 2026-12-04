@@ -1,6 +1,9 @@
 import Foundation
 
 /// Persists bookmarked character records in UserDefaults.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 struct SavedCharacterStore {
     private let defaults: UserDefaults
     private let key = "savedCharacters"

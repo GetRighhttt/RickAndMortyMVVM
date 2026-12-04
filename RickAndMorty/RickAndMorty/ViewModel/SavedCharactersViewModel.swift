@@ -2,6 +2,9 @@ import Combine
 import Foundation
 
 /// Updates bookmark state through the store and tracks the most recent removal for undo.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 @MainActor
 final class SavedCharactersViewModel: ObservableObject {
     private struct Removal {

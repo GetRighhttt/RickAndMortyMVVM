@@ -8,6 +8,9 @@
 import Foundation
 
 /// Keeps the name and gender filters together for reload and refresh.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-28
 struct CharacterFilters: Hashable {
     var name = ""
     var gender = Gender.all

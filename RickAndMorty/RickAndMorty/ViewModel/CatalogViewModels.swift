@@ -2,6 +2,9 @@ import Combine
 import Foundation
 
 /// Tracks one catalog request and keeps a successful result for the lifetime of the screen.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 @MainActor
 final class CatalogContentViewModel<Value>: ObservableObject {
     enum State {

@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Starts the app through the launch and local profile flow.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-28
 @main
 struct RickAndMortyApp: App {
     var body: some Scene {

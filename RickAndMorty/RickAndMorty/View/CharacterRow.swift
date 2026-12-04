@@ -2,6 +2,9 @@ import SwiftUI
 import UIKit
 
 /// Displays a character in saved, cast, and residents lists.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2026-12-04
 struct CharacterRow<Portrait: View>: View {
     let character: Character
     let portrait: Portrait
