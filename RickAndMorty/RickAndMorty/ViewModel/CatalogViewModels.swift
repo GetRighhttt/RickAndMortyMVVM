@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 
+/// Tracks one catalog request and keeps a successful result for the lifetime of the screen.
 @MainActor
 final class CatalogContentViewModel<Value>: ObservableObject {
     enum State {
@@ -24,6 +25,7 @@ final class CatalogContentViewModel<Value>: ObservableObject {
     }
 }
 
+/// Loads referenced characters in batches and presents them in the order of the source list.
 @MainActor
 final class RelatedCharactersViewModel: ObservableObject {
     @Published private(set) var characters: [Character] = []

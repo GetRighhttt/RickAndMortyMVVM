@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Hosts the searchable character grid, directory menu, and Saved shortcut.
 struct ContentView: View {
     private enum DirectoryDestination: Hashable {
         case seasons

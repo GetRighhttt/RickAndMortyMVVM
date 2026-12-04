@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Shows a character's identity, bookmark action, locations, and episode appearances.
 struct CharacterProfile: View {
     let character: Character
     @ObservedObject var saved: SavedCharactersViewModel

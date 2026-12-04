@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Starts the app through the launch and local profile flow.
 @main
 struct RickAndMortyApp: App {
     var body: some Scene {
@@ -9,6 +10,7 @@ struct RickAndMortyApp: App {
     }
 }
 
+/// Shows the launch artwork and uses the saved profile name to choose between welcome and the directory.
 private struct AppEntryView: View {
     @AppStorage("profileName") private var profileName = ""
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

@@ -1,5 +1,6 @@
 import Foundation
 
+/// Persists bookmarked character records in UserDefaults.
 struct SavedCharacterStore {
     private let defaults: UserDefaults
     private let key = "savedCharacters"

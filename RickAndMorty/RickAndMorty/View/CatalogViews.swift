@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Shows loading and retry states around a catalog request.
 struct CatalogContent<Value, Content: View>: View {
     let description: String
     let load: () async throws -> Value
@@ -31,6 +32,7 @@ struct CatalogContent<Value, Content: View>: View {
     }
 }
 
+/// Groups a character's episode appearances by season.
 struct AppearancesView: View {
     let episodeIDs: [Int]
     @ObservedObject var saved: SavedCharactersViewModel
@@ -48,6 +50,7 @@ struct AppearancesView: View {
     }
 }
 
+/// Lets users browse seasons or go straight to the complete episode list.
 struct ShowDirectoryView: View {
     enum Mode {
         case seasons
@@ -145,6 +148,7 @@ private struct EpisodeList: View {
     }
 }
 
+/// Shows episode details and links cast members to their character profiles.
 struct EpisodeView: View {
     let episode: ShowEpisode
     @ObservedObject var saved: SavedCharactersViewModel
@@ -176,6 +180,7 @@ struct EpisodeView: View {
     }
 }
 
+/// Shows location details and hands off to the separate residents page.
 struct LocationSheet: View {
     let reference: LocationReference
     let browseResidents: (ShowLocation) -> Void
@@ -232,6 +237,7 @@ struct LocationSheet: View {
     }
 }
 
+/// Pages through the characters listed as residents of a location.
 struct LocationResidentsView: View {
     let location: ShowLocation
     @ObservedObject var saved: SavedCharactersViewModel

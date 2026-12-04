@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Keeps the name and gender filters together for reload and refresh.
 struct CharacterFilters: Hashable {
     var name = ""
     var gender = Gender.all
@@ -19,6 +20,7 @@ struct CharacterFilters: Hashable {
     }
 }
 
+/// Decodes directory results and the URL for the next page.
 struct CharacterResult: Codable {
     struct PageInfo: Codable {
         let next: URL?
@@ -28,6 +30,7 @@ struct CharacterResult: Codable {
     let results: [Character]
 }
 
+/// Stores a character record for both the directory and local bookmarks. Episode URLs are optional for older bookmarks.
 struct Character: Codable, Identifiable {
     let id: Int
     let name: String

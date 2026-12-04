@@ -1,5 +1,6 @@
 import Foundation
 
+/// Loads character pages and treats an empty filtered search as a successful result.
 struct CharacterService {
     func firstPage(matching filters: CharacterFilters) async throws -> CharacterResult {
         var endpoint = URLComponents()

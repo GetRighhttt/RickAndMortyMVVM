@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 
+/// Displays a character in saved, cast, and residents lists.
 struct CharacterRow<Portrait: View>: View {
     let character: Character
     let portrait: Portrait
@@ -39,6 +40,7 @@ struct CharacterRow<Portrait: View>: View {
     }
 }
 
+/// Loads a portrait and supplies loading and unavailable states within the same crop.
 struct CharacterPortrait: View {
     let imageURL: URL?
     let cornerRadius: CGFloat

@@ -1,5 +1,6 @@
 import Foundation
 
+/// Decodes an episode and derives its season from its episode code.
 struct ShowEpisode: Decodable, Identifiable {
     let id: Int
     let name: String
@@ -10,6 +11,7 @@ struct ShowEpisode: Decodable, Identifiable {
     var season: Int { Int(episode.dropFirst().prefix(while: \.isNumber)) ?? 0 }
 }
 
+/// Decodes a location and the API references for its residents.
 struct ShowLocation: Decodable, Identifiable {
     let id: Int
     let name: String
@@ -18,6 +20,7 @@ struct ShowLocation: Decodable, Identifiable {
     let residents: [URL]
 }
 
+/// Checks the location reference format before the profile offers the location sheet.
 struct LocationReference: Identifiable {
     let id: Int
     let name: String

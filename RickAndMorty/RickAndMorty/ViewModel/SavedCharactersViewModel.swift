@@ -1,6 +1,7 @@
 import Combine
 import Foundation
 
+/// Updates bookmark state through the store and tracks the most recent removal for undo.
 @MainActor
 final class SavedCharactersViewModel: ObservableObject {
     private struct Removal {
