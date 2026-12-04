@@ -2,13 +2,23 @@
 
 A SwiftUI companion to my Android Rick and Morty project. I started this app to practice async networking. The rebuild adds a searchable portrait grid, character profiles, and a local collection of bookmarks.
 
+## Screenshots
+
+Current character browsing and related screens:
+
+| Characters | Character profile | Episode cast |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/characters-current.png" width="230" alt="Current character grid with Directory, search, gender filter, refresh, and Saved controls"> | <img src="docs/screenshots/profile-current.png" width="230" alt="Rick Sanchez profile with origin, last known location, and episode appearances"> | <img src="docs/screenshots/episode-current.png" width="230" alt="Pilot episode with its air date and character cast"> |
+
+| Seasons | Location | Welcome |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/seasons-current.png" width="230" alt="Season directory with episode counts"> | <img src="docs/screenshots/location-current.png" width="230" alt="Citadel of Ricks location sheet with type, dimension, and Browse residents"> | <img src="docs/screenshots/welcome-current.png" width="230" alt="Alien Morty welcome screen with local profile name entry"> |
+
 ## Revisiting the app
 
 I started with a list to practice SwiftUI and async networking. The rebuild makes the portraits easier to browse and gives seasons and episodes their own entry points.
 
-| Previous directory | Portrait grid | Seasons |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/directory-before.png" width="230" alt="Original character list with small portraits"> | <img src="docs/screenshots/directory.png" width="230" alt="Two-column portrait grid with search, filters, and Saved"> | <img src="docs/screenshots/seasons.png" width="230" alt="Season navigation with episode counts"> |
+The [previous character list](docs/screenshots/directory-before.png) used small portraits. The current grid gives artwork more room, and profiles connect characters to episodes and locations.
 
 ## Features
 
@@ -25,4 +35,6 @@ The app uses MVVM. SwiftUI views render state and handle navigation. View models
 
 ## Run locally
 
-Open `RickAndMorty/RickAndMorty.xcodeproj` and run the `RickAndMorty` scheme on an iPhone simulator.
+Open `RickAndMorty/RickAndMorty.xcodeproj` and run the `RickAndMorty` scheme on an iPhone or iPad simulator running iOS 16.1 or later. Enter a name on the first launch to open Characters. The name is stored locally; this is not an account or online sign-in.
+
+An internet connection is needed to load characters, portraits, episodes, and locations from the Rick and Morty API. No API key is required. Bookmarks and the profile name are stored in UserDefaults. Signing out clears the profile name and returns to welcome; it does not clear bookmarks.
