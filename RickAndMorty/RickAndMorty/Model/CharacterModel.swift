@@ -7,6 +7,18 @@
 
 import Foundation
 
+struct CharacterFilters: Hashable {
+    var name = ""
+    var gender = Gender.all
+
+    enum Gender: String, CaseIterable, Identifiable {
+        case all, female, male, genderless, unknown
+
+        var id: Self { self }
+        var label: String { self == .all ? "All genders" : rawValue.capitalized }
+    }
+}
+
 struct CharacterResult: Codable {
     struct PageInfo: Codable {
         let next: URL?

@@ -24,7 +24,7 @@ final class CharacterViewModel: ObservableObject {
         self.service = service
     }
 
-    func loadCharacters(named query: String) async {
+    func loadCharacters(matching selection: CharacterFilters) async {
         let id = UUID()
         searchID = id
         nextPage = nil
@@ -32,11 +32,12 @@ final class CharacterViewModel: ObservableObject {
         appendFailed = false
         state = .loading
         do {
-            let name = query.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !name.isEmpty {
+            var filters = selection
+            filters.name = filters.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !filters.name.isEmpty {
                 try await Task.sleep(for: .milliseconds(300))
             }
-            let page = try await service.firstPage(named: name)
+            let page = try await service.firstPage(matching: filters)
             guard searchID == id, !Task.isCancelled else { return }
             nextPage = page.info.next
             state = .loaded(page.results)

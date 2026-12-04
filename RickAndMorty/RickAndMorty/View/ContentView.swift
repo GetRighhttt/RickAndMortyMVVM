@@ -5,7 +5,18 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var portraits
     @StateObject private var viewModel: CharacterViewModel
-    @State private var query = ""
+    @State private var filters = CharacterFilters()
+    @AppStorage("savedCharacters") private var savedData = Data()
+
+    private var savedCharacters: Binding<[Character]> {
+        Binding {
+            (try? JSONDecoder().decode([Character].self, from: savedData)) ?? []
+        } set: { characters in
+            if let data = try? JSONEncoder().encode(characters) {
+                savedData = data
+            }
+        }
+    }
 
     let profileName: String
     let signOut: () -> Void
@@ -27,8 +38,11 @@ struct ContentView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "magnifyingglass")
                         Text("No matching characters").font(.headline)
-                        Text("Try another name.").foregroundStyle(.secondary)
+                        Text("Try another name or change the gender filter.")
+                            .foregroundStyle(.secondary)
                     }
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .loaded(let characters):
                     directory(characters)
@@ -37,19 +51,25 @@ struct ContentView: View {
                         Text("Couldn’t load characters")
                             .font(.headline)
                         Button("Try again") {
-                            Task { await viewModel.loadCharacters(named: query) }
+                            Task { await viewModel.loadCharacters(matching: filters) }
                         }
-                            .buttonStyle(.bordered)
+                        .buttonStyle(.bordered)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
+            .safeAreaInset(edge: .top, spacing: 0) { genderFilter }
             .background(DirectoryColors.background)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search characters")
+            .searchable(text: $filters.name, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search characters")
             .navigationTitle("Characters")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItemGroup(placement: .navigationBarTrailing) {
+                    NavigationLink {
+                        savedDirectory
+                    } label: {
+                        Label("Saved characters", systemImage: "bookmark")
+                    }
                     Menu {
                         Section(profileName) {
                             Button("Sign out", systemImage: "rectangle.portrait.and.arrow.right", action: signOut)
@@ -61,23 +81,36 @@ struct ContentView: View {
             }
         }
         .tint(DirectoryColors.accent)
-        .task(id: query) { await viewModel.loadCharacters(named: query) }
+        .task(id: filters) { await viewModel.loadCharacters(matching: filters) }
+    }
+
+    private var genderFilter: some View {
+        Menu {
+            Picker("Gender", selection: $filters.gender) {
+                ForEach(CharacterFilters.Gender.allCases) { gender in
+                    Text(gender.label).tag(gender)
+                }
+            }
+        } label: {
+            Label(filters.gender.label, systemImage: "line.3.horizontal.decrease.circle")
+                .font(.subheadline.weight(.medium))
+                .padding(.horizontal, 13)
+                .frame(minHeight: 44)
+                .background(DirectoryColors.softBlue, in: Capsule())
+        }
+        .accessibilityLabel("Gender filter")
+        .accessibilityValue(filters.gender.label)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 6)
+        .frame(maxWidth: 640, alignment: .leading)
+        .frame(maxWidth: .infinity)
+        .background(DirectoryColors.background)
     }
 
     private func directory(_ characters: [Character]) -> some View {
         ScrollView {
             LazyVStack(spacing: 0) {
-                ForEach(characters) { character in
-                    NavigationLink {
-                        profile(for: character)
-                    } label: {
-                        row(for: character)
-                    }
-                    .buttonStyle(.plain)
-                    if character.id != characters.last?.id {
-                        Divider()
-                    }
-                }
+                characterRows(characters, zoom: true)
                 if viewModel.hasNextPage {
                     if viewModel.isLoadingMore {
                         ProgressView("Loading more characters").padding()
@@ -102,9 +135,56 @@ struct ContentView: View {
         }
     }
 
-    private func row(for character: Character) -> some View {
+    private var savedDirectory: some View {
+        let characters = savedCharacters.wrappedValue
+
+        return Group {
+            if characters.isEmpty {
+                VStack(spacing: 8) {
+                    Image(systemName: "bookmark")
+                        .font(.title2)
+                        .foregroundStyle(DirectoryColors.accent)
+                        .accessibilityHidden(true)
+                    Text("No saved characters").font(.headline)
+                    Text("Use the bookmark on a character’s profile to save it.")
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+                .padding(24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    LazyVStack(spacing: 0) {
+                        characterRows(characters, zoom: false)
+                    }
+                    .padding(.horizontal, 18)
+                    .frame(maxWidth: 640)
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .background(DirectoryColors.background)
+        .navigationTitle("Saved")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func characterRows(_ characters: [Character], zoom: Bool) -> some View {
+        ForEach(characters) { character in
+            NavigationLink {
+                profile(for: character, zoom: zoom)
+            } label: {
+                row(for: character, zoom: zoom)
+            }
+            .buttonStyle(.plain)
+            if character.id != characters.last?.id {
+                Divider()
+            }
+        }
+    }
+
+    private func row(for character: Character, zoom: Bool) -> some View {
         HStack(spacing: 13) {
-            portrait(for: character)
+            portrait(for: character, zoom: zoom)
 
             ViewThatFits(in: .horizontal) {
                 HStack {
@@ -141,10 +221,10 @@ struct ContentView: View {
     }
 
     @ViewBuilder
-    private func portrait(for character: Character) -> some View {
+    private func portrait(for character: Character, zoom: Bool) -> some View {
         let portrait = CharacterPortrait(imageURL: URL(string: character.image), cornerRadius: 12)
             .frame(width: 64, height: 64)
-        if #available(iOS 18, *), !reduceMotion {
+        if #available(iOS 18, *), zoom, !reduceMotion {
             portrait.matchedTransitionSource(id: character.id, in: portraits)
         } else {
             portrait
@@ -152,9 +232,9 @@ struct ContentView: View {
     }
 
     @ViewBuilder
-    private func profile(for character: Character) -> some View {
-        let profile = CharacterProfile(character: character)
-        if #available(iOS 18, *), !reduceMotion {
+    private func profile(for character: Character, zoom: Bool) -> some View {
+        let profile = CharacterProfile(character: character, savedCharacters: savedCharacters)
+        if #available(iOS 18, *), zoom, !reduceMotion {
             profile.navigationTransition(.zoom(sourceID: character.id, in: portraits))
         } else {
             profile
@@ -164,6 +244,11 @@ struct ContentView: View {
 
 private struct CharacterProfile: View {
     let character: Character
+    @Binding var savedCharacters: [Character]
+
+    private var isSaved: Bool {
+        savedCharacters.contains { $0.id == character.id }
+    }
 
     var body: some View {
         ScrollView {
@@ -192,6 +277,22 @@ private struct CharacterProfile: View {
         }
         .background(DirectoryColors.background)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    if isSaved {
+                        savedCharacters.removeAll { $0.id == character.id }
+                    } else {
+                        savedCharacters.append(character)
+                    }
+                } label: {
+                    Label(
+                        isSaved ? "Remove from saved" : "Save character",
+                        systemImage: isSaved ? "bookmark.fill" : "bookmark"
+                    )
+                }
+            }
+        }
     }
 
     private func fact(_ label: String, _ value: String) -> some View {
